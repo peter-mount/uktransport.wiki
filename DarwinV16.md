@@ -15,3 +15,25 @@ The sample v16 data from opentraintimes consists of 2 snapshot files and a serie
 Each file is named pushportYYYYMMDDHH0000.log and contains 1 hours worth of messages. Each message is delimited by an STX (0x02), ETX (0x03) byte with the xml message within those two markers. Anything outside of the markers should be ignored.
 
 The sample data ranges from 2018 Nov 20 15:00 to Nov 22 06:59.
+
+# Pushing messages to RabbitMQ
+
+Here we will take the sample data and feed it into RabbitMQ so our services can consume them.
+
+First launch an interactive instance of uktransport mounting the directory containing the sample data:
+
+    cd sampleDirectory
+    docker run -it --rm -w /work -v $(pwd):/src:ro area51/uktransport
+
+As the data is in the past we first modify the data so that it is in the current date. We'll also just transform the data for Nov 21 as that's got a full day's worth of data:
+
+Here the _current date_ is 2018 Dec 18
+
+    for i in /src/pushport20181121*.log
+    do
+      b=$(basename $i | sed "s/20181121/20181218/g")
+      echo $i $b
+      sed -e "s/2018-11-21T/2018-12-18T/g" -e "s/20181121/20181218/g" $i >$b
+    done
+
+You should now have 24 new files in the work directory within the container.
