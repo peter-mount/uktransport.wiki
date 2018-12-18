@@ -35,10 +35,10 @@ Here the _current date_ is 2018 Dec 18
     do
       b=$(basename $i | sed "s/20181121/20181218/g")
       echo $i $b
-      sed -e "s/2018-11-21T/2018-12-18T/g" -e "s/20181121/20181218/g" $i >$b
+      sed -e "s/2018-11-21/2018-12-18/g" -e "s/20181121/20181218/g" $i >$b
     done
 
-You should now have 24 new files in the work directory within the container. Each one should have both the times & RID's changed to be in the current date.
+You should now have 24 new files in the work directory within the container. Each one should have both the ts, ssd & rid values changed to be in the current date.
 
 ## Publish to RabbitMQ
 
